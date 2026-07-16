@@ -7,7 +7,6 @@
  */
 
 import Link from 'next/link';
-import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -31,10 +30,7 @@ import {
 
 gsap.registerPlugin(ScrollTrigger);
 
-const HeroScene = dynamic(() => import('./three/HeroScene'), {
-  ssr: false,
-  loading: () => <div className="absolute inset-0" aria-hidden="true" />,
-});
+import HeroScene from './three/HeroScene';
 
 const TICKER = [
   'Graded Grails',
@@ -66,10 +62,14 @@ const JOURNEY = [
 
 export default function Home() {
   const [reduced, setReduced] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const heroRef = useRef<HTMLElement>(null);
   const journeyRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => setReduced(prefersReducedMotion()), []);
+  useEffect(() => {
+    setReduced(prefersReducedMotion());
+    setMounted(true);
+  }, []);
 
   /* Hero entrance + scroll-away depth */
   useEffect(() => {
@@ -159,7 +159,7 @@ export default function Home() {
         aria-label="Star Town Cards — an immersive collector's universe"
       >
         <div className="absolute inset-0">
-          <HeroScene reduced={reduced} />
+          {mounted && <HeroScene reduced={reduced} />}
         </div>
         {/* bottom fade into page */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-space to-transparent" />
