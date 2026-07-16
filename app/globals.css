@@ -1,0 +1,231 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   STAR TOWN CARDS — global surface
+   ============================================================ */
+
+:root {
+  --glow-cyan: 34 211 238;
+  --glow-purple: 109 40 217;
+  --glow-gold: 245 197 24;
+}
+
+html {
+  color-scheme: dark;
+  scrollbar-color: #3b1d8f #0a0a14;
+}
+
+body {
+  @apply bg-space text-mist font-body antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: #6d28d9;
+  color: #f4f2ff;
+}
+
+h1,
+h2,
+h3 {
+  @apply font-display text-star;
+  text-wrap: balance;
+}
+
+/* Focus */
+:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- layers ---------- */
+.starfield-bg {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(59, 29, 143, 0.35), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 80% 110%, rgba(34, 211, 238, 0.08), transparent 70%),
+    #050505;
+}
+
+.glass {
+  background: linear-gradient(165deg, rgba(20, 27, 60, 0.5), rgba(10, 10, 20, 0.55));
+  border: 1px solid rgba(169, 177, 214, 0.13);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.noise::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- typography helpers ---------- */
+.eyebrow {
+  @apply font-body text-[0.7rem] font-semibold uppercase tracking-[0.32em] text-cyan;
+}
+
+.display-xl {
+  font-size: clamp(2.6rem, 6.5vw, 5.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+
+.display-lg {
+  font-size: clamp(1.9rem, 3.8vw, 3.1rem);
+  line-height: 1.06;
+}
+
+/* gradient text — cosmic, not cheap: tight hue range, soft blend */
+.text-cosmic {
+  background: linear-gradient(100deg, #67e8f9 0%, #a78bfa 45%, #f5c518 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  @apply relative inline-flex cursor-pointer items-center justify-center gap-2.5 overflow-hidden rounded-full px-8 py-4 text-sm font-semibold uppercase tracking-[0.14em] transition-all duration-300 ease-expo;
+}
+.btn-primary {
+  @apply btn text-space;
+  background: linear-gradient(120deg, #67e8f9, #22d3ee 55%, #38bdf8);
+  box-shadow:
+    0 0 0 1px rgba(103, 232, 249, 0.4),
+    0 18px 50px -12px rgba(34, 211, 238, 0.55);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 1px rgba(103, 232, 249, 0.7),
+    0 26px 60px -12px rgba(34, 211, 238, 0.75);
+}
+.btn-gold {
+  @apply btn text-space;
+  background: linear-gradient(120deg, #f8d568, #f5c518 60%, #e9a812);
+  box-shadow:
+    0 0 0 1px rgba(245, 197, 24, 0.4),
+    0 18px 50px -12px rgba(245, 197, 24, 0.45);
+}
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 1px rgba(245, 197, 24, 0.7),
+    0 26px 60px -12px rgba(245, 197, 24, 0.6);
+}
+.btn-ghost {
+  @apply btn text-star;
+  border: 1px solid rgba(169, 177, 214, 0.25);
+  background: rgba(20, 27, 60, 0.3);
+}
+.btn-ghost:hover {
+  border-color: rgba(103, 232, 249, 0.6);
+  color: #67e8f9;
+  transform: translateY(-2px);
+}
+.btn .sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.5) 47%, transparent 62%);
+  transform: translateX(-130%);
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn:hover .sheen {
+  transform: translateX(130%);
+}
+
+/* ---------- reveal base ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(42px);
+}
+.word-reveal .w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+}
+.word-reveal .w > span {
+  display: inline-block;
+  transform: translateY(110%);
+}
+
+/* ---------- product card ---------- */
+.pcard {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.pcard-glare {
+  background: radial-gradient(
+    260px circle at var(--gx, 50%) var(--gy, 30%),
+    rgba(244, 242, 255, 0.16),
+    transparent 65%
+  );
+}
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+.floaty { animation: floaty 6s ease-in-out infinite; }
+
+@keyframes grail-ring {
+  to { transform: rotate(360deg); }
+}
+.grail-ring::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from 0deg, #f5c518, #6d28d9, #22d3ee, #f5c518);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: grail-ring 5s linear infinite;
+  pointer-events: none;
+}
+
+/* ---------- marquee ---------- */
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  gap: 4rem;
+  width: max-content;
+  animation: marquee 36s linear infinite;
+}
+
+/* ---------- misc motion ---------- */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+.pulse-glow { animation: pulse-glow 3.2s ease-in-out infinite; }
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+.spin-slow { animation: spin-slow 22s linear infinite; }
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+  .word-reveal .w > span { transform: none; }
+  .marquee-track { animation: none; }
+}
