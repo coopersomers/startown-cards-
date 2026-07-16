@@ -4,746 +4,800 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Startown Cards | Lincolnton's Home for Sports Cards &amp; Pokémon Collectibles</title>
-<meta name="description" content="Startown Cards in Lincolnton, NC — sports cards, Pokémon, TCG singles, booster boxes, and honest buy/sell/trade. Visit us at 105 Court Sq, Ste 103.">
+<meta name="description" content="Startown Cards in downtown Lincolnton, NC — sports cards, Pokémon, TCG singles, booster boxes, and honest buy/sell/trade. 105 Court Sq, Ste 103.">
+<meta name="theme-color" content="#0E1014">
 
-<!-- GSAP (CDN, no build tools required) -->
+<!-- FONTS: Anton (display) · Graduate (varsity labels) · Barlow (body) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Graduate&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- GSAP (CDN, no build tools) -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
 <style>
 /* =========================================================
-   ROOT VARIABLES — Theme, spacing, typography
+   TOKENS — palette drawn from the Startown Cards logo:
+   varsity red, card navy, sticker cream, on ink charcoal.
    ========================================================= */
 :root{
-  --bg-void:#07080a;
-  --bg-charcoal:#0e1113;
-  --bg-panel:#14181b;
-  --bg-panel-glass:rgba(20,24,27,0.6);
-  --border-glass:rgba(255,255,255,0.08);
+  --ink:#0E1014;
+  --ink-2:#13161C;
+  --navy:#1B2B4A;
+  --navy-deep:#14203A;
+  --navy-edge:#2A3F6B;
+  --red:#D94F3B;
+  --red-hot:#EA5C46;
+  --cream:#F4EFE4;
+  --gold:#E9B451;
+  --gold-deep:#C99334;
+  --steel:#98A4B8;
+  --steel-dim:#5F6B80;
+  --line:rgba(244,239,228,.09);
 
-  --teal:#2bffc9;
-  --teal-dim:#17b591;
-  --gold:#f5c15a;
-  --gold-dim:#d69f3a;
+  --font-display:"Anton","Arial Narrow",Impact,sans-serif;
+  --font-varsity:"Graduate","Courier New",monospace;
+  --font-body:"Barlow","Segoe UI",system-ui,sans-serif;
 
-  --text-hi:#f4f6f5;
-  --text-mid:#b9c2c0;
-  --text-low:#79837f;
+  --radius-lg:22px;
+  --radius-md:14px;
+  --radius-sm:8px;
 
-  --font-display: "Sora", "Segoe UI", system-ui, sans-serif;
-  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
-
-  --radius-lg:24px;
-  --radius-md:16px;
-  --radius-sm:10px;
-
-  --space-xs:.5rem;
   --space-sm:1rem;
   --space-md:2rem;
-  --space-lg:4rem;
-  --space-xl:8rem;
+  --space-lg:4.5rem;
+  --space-xl:8.5rem;
 
-  --ease-smooth: cubic-bezier(.16,.84,.44,1);
-  --shadow-deep: 0 30px 60px -20px rgba(0,0,0,.6);
-}
-
-@font-face{
-  font-family:"Sora"; src:local("Sora");
+  --ease-out:cubic-bezier(.16,.84,.3,1);
+  --shadow-card:0 30px 60px -18px rgba(0,0,0,.65);
 }
 
 *,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
-
 html{ scroll-behavior:smooth; }
 
 body{
-  background:var(--bg-void);
-  color:var(--text-mid);
+  background:var(--ink);
+  color:var(--steel);
   font-family:var(--font-body);
-  line-height:1.6;
+  font-size:1.02rem;
+  line-height:1.65;
   overflow-x:hidden;
   -webkit-font-smoothing:antialiased;
 }
 
-h1,h2,h3,h4{
+::selection{ background:var(--red); color:var(--cream); }
+
+h1,h2,h3{
   font-family:var(--font-display);
-  color:var(--text-hi);
-  font-weight:800;
-  letter-spacing:-0.02em;
-  line-height:1.1;
+  color:var(--cream);
+  font-weight:400;
+  text-transform:uppercase;
+  letter-spacing:.015em;
+  line-height:1.04;
+  text-wrap:balance;
 }
+h4{ font-family:var(--font-body); color:var(--cream); font-weight:700; }
 
 a{ color:inherit; text-decoration:none; }
-img{ max-width:100%; display:block; }
+img,svg{ max-width:100%; display:block; }
 button{ font-family:inherit; cursor:pointer; border:none; background:none; }
 ul{ list-style:none; }
+address{ font-style:normal; }
 
-.container{
-  width:min(1200px, 92vw);
-  margin-inline:auto;
-}
-
+.container{ width:min(1180px,92vw); margin-inline:auto; }
 section{ position:relative; padding:var(--space-xl) 0; }
 
-/* Utility: glass panel */
-.glass{
-  background:var(--bg-panel-glass);
-  border:1px solid var(--border-glass);
-  backdrop-filter:blur(16px);
-  -webkit-backdrop-filter:blur(16px);
-  border-radius:var(--radius-lg);
+.visually-hidden{
+  position:absolute; width:1px; height:1px; overflow:hidden;
+  clip:rect(0 0 0 0); white-space:nowrap;
 }
 
-/* Utility: gradient text */
-.grad-text{
-  background:linear-gradient(90deg, var(--teal), var(--gold));
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
+/* Focus */
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{
+  outline:3px solid var(--gold); outline-offset:3px; border-radius:4px;
 }
 
+/* Film grain + vignette over everything (very low key) */
+.grain{
+  position:fixed; inset:0; z-index:90; pointer-events:none;
+  opacity:.055; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.vignette{
+  position:fixed; inset:0; z-index:89; pointer-events:none;
+  background:radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(0,0,0,.45));
+}
+
+/* Scroll progress */
+.progress{
+  position:fixed; top:0; left:0; height:3px; width:0%;
+  background:linear-gradient(90deg,var(--red),var(--gold));
+  z-index:200;
+}
+
+/* Eyebrow — varsity label */
 .eyebrow{
-  display:inline-flex;
-  align-items:center;
-  gap:.5rem;
-  font-size:.75rem;
-  letter-spacing:.2em;
-  text-transform:uppercase;
-  color:var(--teal);
-  font-weight:700;
-  margin-bottom:var(--space-sm);
+  display:inline-flex; align-items:center; gap:.65rem;
+  font-family:var(--font-varsity);
+  font-size:.72rem; letter-spacing:.28em; text-transform:uppercase;
+  color:var(--red-hot);
 }
-.eyebrow::before{
-  content:"";
-  width:24px; height:2px;
-  background:linear-gradient(90deg, var(--teal), transparent);
-}
+.eyebrow::before,.eyebrow.center::after{ content:"★"; font-size:.6rem; color:var(--gold); }
+.eyebrow.center{ justify-content:center; }
 
-.section-head{ max-width:640px; margin-bottom:var(--space-lg); }
-.section-head p{ font-size:1.05rem; color:var(--text-mid); margin-top:var(--space-sm); }
+.section-head{ max-width:660px; margin-bottom:var(--space-lg); }
+.section-head h2{ font-size:clamp(2rem,4vw,3.1rem); margin-top:.8rem; }
+.section-head p{ margin-top:1rem; max-width:56ch; }
+.section-head.center{ margin-inline:auto; text-align:center; }
+.section-head.center p{ margin-inline:auto; }
 
-/* Reveal-on-scroll base state (JS adds .is-visible) */
-.reveal{
-  opacity:0;
-  transform:translateY(40px) rotateX(6deg);
-  transform-origin:top center;
-}
+/* Reveal base state (JS animates in) */
+.reveal{ opacity:0; transform:translateY(44px); }
 
 /* =========================================================
-   BUTTONS
+   BUTTONS — sticker-cut varsity style
    ========================================================= */
 .btn{
   position:relative;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:.6rem;
-  padding:1rem 2rem;
-  border-radius:999px;
-  font-weight:700;
-  font-size:.95rem;
-  letter-spacing:.01em;
-  transition:transform .35s var(--ease-smooth), box-shadow .35s var(--ease-smooth), background .35s;
-  isolation:isolate;
-  overflow:hidden;
+  display:inline-flex; align-items:center; justify-content:center; gap:.6rem;
+  padding:1.05rem 2.1rem;
+  font-family:var(--font-body); font-weight:700; font-size:.92rem;
+  letter-spacing:.06em; text-transform:uppercase;
+  border-radius:12px;
+  transition:transform .3s var(--ease-out), box-shadow .3s var(--ease-out), background .3s;
   white-space:nowrap;
+  will-change:transform;
 }
-.btn:focus-visible{ outline:2px solid var(--teal); outline-offset:3px; }
-
 .btn-primary{
-  color:#04140f;
-  background:linear-gradient(135deg, var(--teal), #7dffdd 45%, var(--teal));
-  box-shadow:0 0 0 1px rgba(43,255,201,.25), 0 20px 40px -15px rgba(43,255,201,.45);
+  color:var(--cream);
+  background:linear-gradient(180deg,var(--red-hot),var(--red));
+  border:2px solid var(--cream);
+  box-shadow:0 6px 0 0 var(--navy-deep), 0 24px 45px -18px rgba(217,79,59,.55);
 }
-.btn-primary::after{
-  content:"";
-  position:absolute; inset:0;
-  background:linear-gradient(115deg, transparent 20%, rgba(255,255,255,.55) 35%, transparent 50%);
-  transform:translateX(-120%);
-  transition:transform .7s var(--ease-smooth);
-  z-index:1;
-}
-.btn-primary:hover::after{ transform:translateX(120%); }
-.btn-primary:hover{ transform:translateY(-3px) scale(1.02); box-shadow:0 0 0 1px rgba(43,255,201,.4), 0 25px 50px -12px rgba(43,255,201,.6); }
-
-.btn-secondary{
-  color:var(--text-hi);
-  background:transparent;
-  border:1px solid rgba(245,193,90,.4);
-}
-.btn-secondary:hover{
-  background:rgba(245,193,90,.08);
-  border-color:var(--gold);
+.btn-primary:hover{
   transform:translateY(-3px);
-  box-shadow:0 20px 40px -20px rgba(245,193,90,.5);
+  box-shadow:0 9px 0 0 var(--navy-deep), 0 30px 55px -16px rgba(217,79,59,.7);
+  background:linear-gradient(180deg,#F06A54,var(--red-hot));
 }
+.btn-primary:active{ transform:translateY(2px); box-shadow:0 3px 0 0 var(--navy-deep); }
 
-.btn-ghost{
-  color:var(--text-hi);
-  border:1px solid var(--border-glass);
-  background:rgba(255,255,255,.02);
+.btn-gold{
+  color:#221a08;
+  background:linear-gradient(180deg,#F2C56B,var(--gold));
+  border:2px solid var(--cream);
+  box-shadow:0 6px 0 0 var(--navy-deep), 0 24px 45px -18px rgba(233,180,81,.5);
 }
-.btn-ghost:hover{
-  border-color:var(--teal-dim);
-  color:var(--teal);
-  transform:translateY(-2px);
+.btn-gold:hover{
+  transform:translateY(-3px);
+  box-shadow:0 9px 0 0 var(--navy-deep), 0 30px 55px -16px rgba(233,180,81,.65);
+}
+.btn-gold:active{ transform:translateY(2px); box-shadow:0 3px 0 0 var(--navy-deep); }
+
+.btn-outline{
+  color:var(--cream);
+  border:2px solid var(--navy-edge);
+  background:rgba(27,43,74,.35);
+}
+.btn-outline:hover{
+  border-color:var(--gold); color:var(--gold);
+  transform:translateY(-3px);
+  box-shadow:0 20px 40px -20px rgba(233,180,81,.35);
 }
 
 /* =========================================================
    NAV
    ========================================================= */
 .site-nav{
-  position:fixed; top:0; left:0; right:0; z-index:100;
-  padding:1.25rem 0;
-  background:linear-gradient(to bottom, rgba(7,8,10,.85), transparent);
-  transition:background .4s, padding .4s, backdrop-filter .4s;
+  position:fixed; inset:0 0 auto 0; z-index:100;
+  padding:1.1rem 0;
+  transition:padding .35s, background .35s, border-color .35s, backdrop-filter .35s;
+  border-bottom:1px solid transparent;
 }
 .site-nav.scrolled{
-  padding:.85rem 0;
-  background:rgba(9,11,13,.75);
+  padding:.7rem 0;
+  background:rgba(14,16,20,.82);
   backdrop-filter:blur(14px);
   -webkit-backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--border-glass);
+  border-color:var(--line);
 }
-.nav-inner{
-  display:flex; align-items:center; justify-content:space-between;
+.nav-inner{ display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+
+.brand{ display:flex; flex-direction:column; line-height:.92; }
+.brand .b1{
+  font-family:var(--font-display); font-size:1.18rem; letter-spacing:.04em;
+  color:var(--red-hot); text-transform:uppercase;
 }
-.brand{
-  display:flex; align-items:center; gap:.6rem;
-  font-family:var(--font-display); font-weight:800; font-size:1.15rem;
-  color:var(--text-hi);
+.brand .b2{
+  font-family:var(--font-display); font-size:1.18rem; letter-spacing:.34em;
+  color:var(--cream); text-transform:uppercase;
 }
-.brand-mark{
-  width:34px; height:34px; border-radius:8px;
-  background:linear-gradient(145deg, var(--teal), var(--gold));
-  display:grid; place-items:center;
-  box-shadow:0 6px 18px -4px rgba(43,255,201,.5);
-  font-size:1rem;
-  transform:rotate(-8deg);
-}
-.nav-links{ display:flex; gap:2rem; }
+
+.nav-links{ display:flex; gap:1.9rem; }
 .nav-links a{
-  font-size:.9rem; font-weight:600; color:var(--text-mid);
-  position:relative; padding-bottom:4px;
-  transition:color .3s;
+  font-size:.78rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--steel); padding-bottom:4px; position:relative; transition:color .25s;
 }
 .nav-links a::after{
-  content:""; position:absolute; left:0; bottom:0; width:0; height:2px;
-  background:var(--teal); transition:width .3s var(--ease-smooth);
+  content:""; position:absolute; left:0; bottom:0; height:2px; width:0;
+  background:var(--red); transition:width .3s var(--ease-out);
 }
-.nav-links a:hover{ color:var(--text-hi); }
+.nav-links a:hover{ color:var(--cream); }
 .nav-links a:hover::after{ width:100%; }
-.nav-cta{ display:flex; align-items:center; gap:1rem; }
-.nav-cta .btn{ padding:.7rem 1.4rem; font-size:.85rem; }
-.nav-toggle{ display:none; }
+.nav-cta .btn{ padding:.62rem 1.3rem; font-size:.78rem; box-shadow:0 4px 0 0 var(--navy-deep); }
 
 /* =========================================================
-   HERO
+   HERO — arched wordmark over a fanned hand of holo cards
    ========================================================= */
 .hero{
-  min-height:100vh;
-  display:flex; align-items:center;
-  padding-top:8rem;
-  position:relative;
+  min-height:100svh;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center;
+  padding:7.5rem 0 clamp(100px,12vw,150px);
   overflow:hidden;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% -5%, rgba(27,43,74,.85), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 50% 108%, rgba(217,79,59,.22), transparent 70%),
+    var(--ink);
 }
-
-#particle-field{
-  position:absolute; inset:0; z-index:0; opacity:.7;
-}
-
+/* faint stadium light beams */
 .hero::before{
-  content:"";
-  position:absolute; inset:-10% -10% auto -10%;
-  height:70%;
-  background:radial-gradient(ellipse at top, rgba(43,255,201,.14), transparent 60%);
-  pointer-events:none; z-index:0;
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:
+    conic-gradient(from 105deg at 18% -10%, transparent 0 8deg, rgba(244,239,228,.035) 8deg 13deg, transparent 13deg),
+    conic-gradient(from 245deg at 82% -10%, transparent 0 8deg, rgba(244,239,228,.035) 8deg 13deg, transparent 13deg);
 }
-.hero::after{
-  content:"";
-  position:absolute; bottom:-20% right:-10%; left:auto; top:auto;
-  width:60%; height:60%;
-  background:radial-gradient(circle, rgba(245,193,90,.1), transparent 65%);
-  pointer-events:none; z-index:0;
-}
+#particle-field{ position:absolute; inset:0; pointer-events:none; }
 
-.hero-inner{
-  display:grid;
-  grid-template-columns:1.05fr .95fr;
-  gap:var(--space-lg);
-  align-items:center;
-  position:relative; z-index:2;
-}
+.hero-inner{ position:relative; z-index:2; width:min(1100px,94vw); }
 
-.hero-copy .eyebrow{ animation:fadeUp .8s var(--ease-smooth) both .1s; }
-.hero h1{
-  font-size:clamp(2.4rem, 4.6vw, 3.9rem);
-  margin-bottom:var(--space-sm);
-  animation:fadeUp .9s var(--ease-smooth) both .2s;
+.hero .eyebrow{ margin-bottom:1.6rem; }
+
+/* Arched wordmark */
+.wordmark{ width:min(720px,92vw); margin-inline:auto; }
+.wordmark svg{ width:100%; height:auto; filter:drop-shadow(0 22px 40px rgba(0,0,0,.55)); }
+
+.hero-tag{
+  font-family:var(--font-varsity);
+  color:var(--gold);
+  font-size:clamp(.8rem,1.6vw,1.02rem);
+  letter-spacing:.3em; text-transform:uppercase;
+  margin-top:1.9rem;
 }
 .hero-sub{
-  font-size:1.15rem;
-  color:var(--text-mid);
-  max-width:520px;
-  margin-bottom:var(--space-md);
-  animation:fadeUp .9s var(--ease-smooth) both .35s;
+  color:var(--steel);
+  font-size:clamp(1.02rem,1.7vw,1.18rem);
+  max-width:52ch; margin:1rem auto 2.3rem;
 }
-.hero-ctas{
-  display:flex; gap:1rem; flex-wrap:wrap;
-  animation:fadeUp .9s var(--ease-smooth) both .5s;
-}
+.hero-ctas{ display:flex; gap:1.1rem; justify-content:center; flex-wrap:wrap; }
 
 .hero-badges{
-  display:flex; gap:1.5rem; margin-top:var(--space-lg);
-  animation:fadeUp .9s var(--ease-smooth) both .65s;
-  flex-wrap:wrap;
+  display:flex; justify-content:center; gap:3.2rem; flex-wrap:wrap;
+  margin-top:3rem;
 }
-.hero-badge{ }
 .hero-badge strong{
-  display:block; font-family:var(--font-display); font-size:1.6rem; color:var(--text-hi);
+  display:block; font-family:var(--font-display); font-size:1.65rem;
+  color:var(--cream); letter-spacing:.03em;
+  text-shadow:0 2px 12px rgba(0,0,0,.85);
 }
-.hero-badge span{ font-size:.8rem; color:var(--text-low); text-transform:uppercase; letter-spacing:.08em; }
+.hero-badge span{
+  font-family:var(--font-varsity); font-size:.62rem; letter-spacing:.24em;
+  text-transform:uppercase; color:var(--steel);
+  text-shadow:0 2px 10px rgba(0,0,0,.9);
+}
 
-@keyframes fadeUp{
-  from{ opacity:0; transform:translateY(24px); }
-  to{ opacity:1; transform:translateY(0); }
+/* --- Fanned card hand (absolute layer peeking from the hero's bottom edge) --- */
+.fan-stage{
+  position:absolute; left:0; right:0; bottom:0; z-index:1;
+  height:clamp(260px,38vw,430px);
+  perspective:1500px;
+  pointer-events:none;
 }
-
-/* --- 3D Card Stack --- */
-.hero-stage{
-  position:relative;
-  height:520px;
-  perspective:1400px;
-}
-.card-stack{
-  position:absolute; inset:0;
-  display:grid; place-items:center;
-  transform-style:preserve-3d;
-}
-.holo-card{
-  position:absolute;
-  width:290px; height:406px;
-  border-radius:20px;
-  background:linear-gradient(160deg, #1b2422, #0c0f10 60%);
-  border:1px solid rgba(255,255,255,.08);
-  box-shadow:var(--shadow-deep);
-  transform-style:preserve-3d;
-  will-change:transform;
-  overflow:hidden;
-  transition:box-shadow .4s;
-}
-.holo-card::before{
-  content:"";
-  position:absolute; inset:0;
-  background:linear-gradient(115deg, transparent 25%, rgba(43,255,201,.35) 42%, rgba(245,193,90,.35) 50%, transparent 68%);
-  background-size:220% 220%;
-  mix-blend-mode:screen;
-  opacity:.85;
-  animation:holoShift 6s ease-in-out infinite;
-}
-@keyframes holoShift{
-  0%,100%{ background-position:0% 30%; }
-  50%{ background-position:100% 70%; }
-}
-.holo-card .card-face{
-  position:absolute; inset:14px;
-  border-radius:14px;
-  background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,0));
-  border:1px solid rgba(255,255,255,.12);
-  display:flex; flex-direction:column; justify-content:space-between;
-  padding:1.1rem;
-}
-.holo-card .card-eyebrow{ font-size:.65rem; letter-spacing:.15em; text-transform:uppercase; color:var(--gold); font-weight:700; }
-.holo-card .card-title{ font-family:var(--font-display); font-size:1.3rem; color:var(--text-hi); font-weight:800; }
-.holo-card .card-glow-orb{
-  align-self:center;
-  width:120px; height:120px; border-radius:50%;
-  background:radial-gradient(circle at 35% 30%, rgba(43,255,201,.9), rgba(43,255,201,.05) 70%);
-  filter:blur(2px);
-  box-shadow:0 0 60px rgba(43,255,201,.4);
-}
-.holo-card .card-foot{ display:flex; justify-content:space-between; font-size:.7rem; color:var(--text-low); }
-
-.card-1{ transform:translate3d(-120px,-30px,0) rotate(-10deg); z-index:1; }
-.card-2{ transform:translate3d(0,10px,40px) rotate(3deg); z-index:3; }
-.card-3{ transform:translate3d(120px,-10px,-20px) rotate(12deg); z-index:2; }
-
-.card-2 .card-glow-orb{ background:radial-gradient(circle at 35% 30%, rgba(245,193,90,.9), rgba(245,193,90,.05) 70%); box-shadow:0 0 60px rgba(245,193,90,.4); }
-
-.scroll-cue{
-  position:absolute; bottom:2.5rem; left:50%; transform:translateX(-50%);
-  display:flex; flex-direction:column; align-items:center; gap:.5rem;
-  color:var(--text-low); font-size:.7rem; letter-spacing:.15em; text-transform:uppercase;
+/* fog scrim: card tops melt into the dark so hero text stays legible */
+.fan-stage::after{
+  content:""; position:absolute; left:0; right:0; top:-70px; height:62%;
+  background:linear-gradient(180deg, var(--ink) 0%, rgba(14,16,20,.72) 40%, transparent 100%);
   z-index:2;
 }
-.scroll-cue .dot-track{
-  width:2px; height:36px; border-radius:2px; background:rgba(255,255,255,.15); position:relative; overflow:hidden;
+.card-fan{
+  position:absolute; left:50%; bottom:clamp(-150px,-10vw,-90px);
+  transform-style:preserve-3d;
+  will-change:transform;
 }
-.scroll-cue .dot-track::after{
-  content:""; position:absolute; left:0; top:0; width:100%; height:12px; border-radius:2px;
-  background:var(--teal); animation:scrollDrip 1.8s ease-in-out infinite;
+.fan-card{
+  --shx:50%; --shy:35%;
+  position:absolute; left:0; bottom:0;
+  width:clamp(170px,22vw,250px);
+  aspect-ratio:5/7;
+  margin-left:calc(clamp(170px,22vw,250px) / -2);
+  border-radius:16px;
+  transform-origin:50% 130%;
+  background:linear-gradient(165deg,var(--navy) 0%,var(--navy-deep) 70%);
+  border:2px solid var(--cream);
+  box-shadow:var(--shadow-card);
+  overflow:hidden;
+  will-change:transform;
 }
-@keyframes scrollDrip{
-  0%{ transform:translateY(-100%); }
-  100%{ transform:translateY(140%); }
+/* holographic sheen that follows the cursor */
+.fan-card::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(120% 90% at var(--shx) var(--shy),
+    rgba(244,239,228,.34) 0%, rgba(233,180,81,.16) 24%,
+    rgba(217,79,59,.1) 45%, transparent 68%);
+  mix-blend-mode:screen;
+}
+.fan-face{
+  position:absolute; inset:9px;
+  border:1px solid rgba(244,239,228,.28);
+  border-radius:10px;
+  display:flex; flex-direction:column; justify-content:space-between;
+  padding:.9rem .95rem;
+  background:
+    radial-gradient(90% 55% at 50% 42%, rgba(244,239,228,.07), transparent 70%);
+}
+.fan-face .set{
+  font-family:var(--font-varsity); font-size:.5rem; letter-spacing:.26em;
+  color:var(--gold); text-transform:uppercase;
+}
+.fan-face .name{
+  font-family:var(--font-display); font-size:clamp(1.05rem,1.9vw,1.45rem);
+  color:var(--cream); text-transform:uppercase; letter-spacing:.03em; line-height:1.05;
+}
+.fan-face .art{
+  flex:1; margin:.7rem 0; border-radius:7px;
+  border:1px solid rgba(244,239,228,.18);
+  position:relative; overflow:hidden;
+}
+.fan-face .art::before{
+  content:""; position:absolute; inset:0;
+  background:
+    radial-gradient(circle at 50% 45%, var(--art-glow,rgba(233,180,81,.75)) 0%, transparent 55%),
+    repeating-linear-gradient(45deg, rgba(244,239,228,.05) 0 2px, transparent 2px 9px);
+}
+.fan-face .art::after{ /* star emblem */
+  content:"★"; position:absolute; inset:0; display:grid; place-items:center;
+  font-size:clamp(2rem,4vw,3rem); color:rgba(14,16,20,.85);
+  text-shadow:0 0 18px rgba(244,239,228,.35);
+}
+.fan-face .foot{
+  display:flex; justify-content:space-between;
+  font-family:var(--font-varsity); font-size:.48rem; letter-spacing:.2em;
+  color:var(--steel); text-transform:uppercase;
 }
 
 /* =========================================================
-   HIGHLIGHTS
+   TICKER — red tape divider
    ========================================================= */
-.highlights-grid{
-  display:grid;
-  grid-template-columns:repeat(3, 1fr);
-  gap:1.75rem;
+.ticker{
+  position:relative; z-index:3;
+  background:linear-gradient(180deg,var(--red-hot),var(--red));
+  border-block:2px solid var(--cream);
+  transform:rotate(-1.2deg) scale(1.02);
+  overflow:hidden;
+  padding:.72rem 0;
 }
+.ticker-track{
+  display:flex; gap:3.5rem; width:max-content;
+  animation:tick 30s linear infinite;
+}
+.ticker span{
+  font-family:var(--font-varsity); font-size:.78rem; letter-spacing:.3em;
+  text-transform:uppercase; color:var(--cream); white-space:nowrap;
+}
+.ticker span::after{ content:"★"; margin-left:3.5rem; color:var(--navy); }
+@keyframes tick{ to{ transform:translateX(-50%); } }
+
+/* =========================================================
+   HIGHLIGHTS — card-numbered trio
+   ========================================================= */
+.highlights{ padding-top:calc(var(--space-xl) + 2rem); }
+.highlights-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1.6rem; }
 .highlight-card{
-  padding:2.4rem 2rem;
-  transition:transform .5s var(--ease-smooth), border-color .5s, box-shadow .5s;
+  position:relative;
+  background:linear-gradient(170deg,var(--ink-2),#101318);
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  padding:2.5rem 2.1rem 2.2rem;
+  overflow:hidden;
+  transition:transform .45s var(--ease-out), border-color .45s, box-shadow .45s;
+}
+.highlight-card::before{ /* top team-stripe */
+  content:""; position:absolute; top:0; left:0; right:0; height:5px;
+  background:linear-gradient(90deg,var(--red) 0 34%,var(--cream) 34% 38%,var(--navy-edge) 38%);
 }
 .highlight-card:hover{
-  transform:translateY(-10px) rotateX(4deg);
-  border-color:rgba(43,255,201,.35);
-  box-shadow:0 30px 60px -25px rgba(43,255,201,.35);
+  transform:translateY(-10px);
+  border-color:rgba(233,180,81,.4);
+  box-shadow:0 34px 60px -28px rgba(0,0,0,.8), 0 0 0 1px rgba(233,180,81,.15);
 }
+.highlight-num{
+  font-family:var(--font-varsity); font-size:.6rem; letter-spacing:.26em;
+  color:var(--steel-dim); text-transform:uppercase;
+}
+.highlight-card h3{ font-size:1.5rem; margin:.9rem 0 .6rem; }
+.highlight-card p{ font-size:.96rem; max-width:34ch; }
 .highlight-icon{
-  width:56px; height:56px; border-radius:14px;
-  display:grid; place-items:center;
-  font-size:1.5rem;
-  margin-bottom:1.4rem;
-  background:linear-gradient(145deg, rgba(43,255,201,.18), rgba(245,193,90,.1));
-  border:1px solid rgba(255,255,255,.08);
+  position:absolute; right:1.4rem; top:1.6rem;
+  width:52px; height:52px; border-radius:50%;
+  display:grid; place-items:center; font-size:1.35rem;
+  background:var(--navy); border:2px solid var(--navy-edge);
 }
-.highlight-card h3{ font-size:1.25rem; margin-bottom:.6rem; }
-.highlight-card p{ font-size:.95rem; }
 
 /* =========================================================
-   ABOUT
+   ABOUT — pennant visual + copy
    ========================================================= */
-.about-section .container{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:var(--space-lg);
-  align-items:center;
+.about .container{
+  display:grid; grid-template-columns:1fr 1.1fr; gap:var(--space-lg); align-items:center;
 }
 .about-visual{
-  position:relative;
-  height:420px;
+  position:relative; height:460px;
   border-radius:var(--radius-lg);
+  border:1px solid var(--line);
   background:
-    radial-gradient(circle at 30% 20%, rgba(43,255,201,.18), transparent 55%),
-    radial-gradient(circle at 75% 75%, rgba(245,193,90,.15), transparent 55%),
-    linear-gradient(160deg, #14181b, #0a0c0d);
-  border:1px solid var(--border-glass);
+    radial-gradient(80% 60% at 30% 20%, rgba(27,43,74,.9), transparent 70%),
+    radial-gradient(70% 60% at 80% 90%, rgba(217,79,59,.2), transparent 65%),
+    var(--ink-2);
   overflow:hidden;
   display:grid; place-items:center;
 }
-.about-visual .badge-ring{
-  width:220px; height:220px; border-radius:50%;
-  border:1px dashed rgba(255,255,255,.15);
-  display:grid; place-items:center;
-  animation:spin 24s linear infinite;
+.about-visual .halftone{
+  position:absolute; inset:0;
+  background-image:radial-gradient(rgba(244,239,228,.07) 1px, transparent 1.6px);
+  background-size:14px 14px;
+  mask-image:radial-gradient(70% 70% at 50% 50%, #000, transparent);
+  -webkit-mask-image:radial-gradient(70% 70% at 50% 50%, #000, transparent);
 }
-.about-visual .badge-core{
-  width:140px; height:140px; border-radius:50%;
-  background:linear-gradient(145deg, var(--teal), var(--gold));
-  display:grid; place-items:center;
-  font-family:var(--font-display); font-weight:800; color:#08110d; text-align:center; font-size:.85rem;
-  box-shadow:0 0 80px rgba(43,255,201,.35);
-  animation:spin-rev 24s linear infinite;
-  padding:1rem;
+.pennant{
+  position:relative;
+  width:280px; height:150px;
+  background:linear-gradient(180deg,var(--red-hot),var(--red));
+  clip-path:polygon(0 0, 100% 50%, 0 100%);
+  display:flex; align-items:center;
+  padding-left:2rem;
+  transform:rotate(-8deg);
+  filter:drop-shadow(0 20px 30px rgba(0,0,0,.5));
 }
-@keyframes spin{ to{ transform:rotate(360deg); } }
-@keyframes spin-rev{ to{ transform:rotate(-360deg); } }
-
-.about-copy p{ margin-bottom:1.1rem; font-size:1.02rem; }
-.about-copy .pill-row{ display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1.5rem; }
+.pennant span{
+  font-family:var(--font-display); font-size:1.5rem; color:var(--cream);
+  text-transform:uppercase; letter-spacing:.04em; line-height:1;
+}
+.est-badge{
+  position:absolute; bottom:2rem; right:2rem;
+  font-family:var(--font-varsity); font-size:.6rem; letter-spacing:.26em;
+  color:var(--steel-dim); text-transform:uppercase;
+  border:1px solid var(--line); border-radius:999px; padding:.55rem 1.1rem;
+}
+.about-copy p{ margin-bottom:1.05rem; max-width:58ch; }
+.about-copy p strong{ color:var(--cream); font-weight:600; }
+.pill-row{ display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1.6rem; }
 .pill{
-  font-size:.78rem; font-weight:600; padding:.5rem 1rem; border-radius:999px;
-  border:1px solid var(--border-glass); color:var(--text-mid);
-  background:rgba(255,255,255,.02);
+  font-family:var(--font-varsity); font-size:.6rem; letter-spacing:.22em;
+  text-transform:uppercase; color:var(--cream);
+  padding:.6rem 1.05rem; border-radius:999px;
+  background:var(--navy); border:1px solid var(--navy-edge);
 }
 
 /* =========================================================
-   HOURS & LOCATION
+   HOURS & LOCATION — scoreboard panel
    ========================================================= */
 .hours-section{
   background:
-    linear-gradient(180deg, rgba(7,8,10,0), rgba(7,8,10,.9)),
-    repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 48px),
-    repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 1px, transparent 1px 48px);
+    linear-gradient(180deg, var(--ink) 0%, rgba(20,32,58,.35) 50%, var(--ink) 100%);
 }
 .hours-panel{
-  padding:var(--space-lg);
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:var(--space-lg);
+  display:grid; grid-template-columns:1.05fr .95fr; gap:0;
+  border-radius:var(--radius-lg);
+  overflow:hidden;
+  border:2px solid var(--navy-edge);
+  box-shadow:0 40px 90px -35px rgba(0,0,0,.85);
+}
+.scoreboard{
+  background:linear-gradient(180deg,var(--navy) 0%,var(--navy-deep) 100%);
+  padding:2.8rem 2.6rem;
 }
 .status-row{
-  display:flex; align-items:center; gap:.7rem;
-  margin-bottom:1.5rem;
-  font-weight:700; font-size:.95rem;
+  display:inline-flex; align-items:center; gap:.7rem;
+  font-family:var(--font-varsity); font-size:.72rem; letter-spacing:.26em;
+  text-transform:uppercase; color:var(--cream);
+  border:1px solid var(--navy-edge); border-radius:999px;
+  padding:.6rem 1.2rem; margin-bottom:1.7rem;
+  background:rgba(14,16,20,.35);
 }
-.status-dot{
-  width:11px; height:11px; border-radius:50%;
-  background:var(--text-low);
-  box-shadow:0 0 0 0 rgba(43,255,201,.6);
+.status-dot{ width:10px; height:10px; border-radius:50%; background:var(--steel-dim); }
+.status-dot.open{ background:#54D98C; box-shadow:0 0 12px rgba(84,217,140,.9); animation:lamp 1.9s infinite; }
+.status-dot.closed{ background:var(--red-hot); box-shadow:0 0 12px rgba(234,92,70,.8); }
+@keyframes lamp{
+  0%,100%{ box-shadow:0 0 6px rgba(84,217,140,.6); }
+  50%{ box-shadow:0 0 16px rgba(84,217,140,1); }
 }
-.status-dot.open{ background:var(--teal); animation:pulseDot 1.8s infinite; }
-.status-dot.closed{ background:#ff6b6b; }
-@keyframes pulseDot{
-  0%{ box-shadow:0 0 0 0 rgba(43,255,201,.55); }
-  70%{ box-shadow:0 0 0 10px rgba(43,255,201,0); }
-  100%{ box-shadow:0 0 0 0 rgba(43,255,201,0); }
-}
-.address-block h3{ font-size:1.6rem; margin-bottom:.4rem; }
-.address-block address{ font-style:normal; color:var(--text-mid); margin-bottom:1.6rem; }
-.hours-grid{
-  display:grid; gap:.55rem; margin-bottom:1.8rem;
-}
+.scoreboard h3{ font-size:2rem; }
+.scoreboard address{ color:var(--steel); margin:.5rem 0 1.9rem; }
+.hours-grid{ display:grid; gap:.45rem; margin-bottom:2.1rem; }
 .hours-grid .row{
-  display:flex; justify-content:space-between;
-  padding:.65rem .9rem;
-  border-radius:10px;
-  background:rgba(255,255,255,.02);
+  display:flex; justify-content:space-between; align-items:center;
+  padding:.62rem 1rem; border-radius:9px;
+  background:rgba(14,16,20,.3);
   border:1px solid transparent;
-  font-size:.9rem;
+}
+.hours-grid .day{
+  font-family:var(--font-varsity); font-size:.68rem; letter-spacing:.22em;
+  text-transform:uppercase; color:var(--cream);
+}
+.hours-grid .time{
+  font-weight:600; font-size:.92rem; color:var(--steel);
+  font-variant-numeric:tabular-nums;
 }
 .hours-grid .row.today{
-  border-color:rgba(43,255,201,.35);
-  background:rgba(43,255,201,.06);
-  color:var(--text-hi);
-  font-weight:700;
+  border-color:var(--gold);
+  background:rgba(233,180,81,.09);
 }
-.hours-grid .row span:first-child{ color:var(--text-hi); font-weight:600; }
-.hours-grid .row.today span{ color:var(--text-hi); }
+.hours-grid .row.today .day::after{
+  content:"● today"; margin-left:.6rem; font-size:.55rem; color:var(--gold); letter-spacing:.18em;
+}
+.hours-grid .row.today .time{ color:var(--gold); }
 
 .map-visual{
-  border-radius:var(--radius-md);
-  overflow:hidden;
-  position:relative;
-  min-height:340px;
+  position:relative; min-height:420px;
   background:
-    radial-gradient(circle at 50% 50%, rgba(43,255,201,.12), transparent 60%),
-    linear-gradient(160deg, #10141599, #0a0c0d);
-  border:1px solid var(--border-glass);
+    radial-gradient(65% 50% at 50% 45%, rgba(217,79,59,.16), transparent 70%),
+    var(--ink-2);
 }
-.map-visual .pin{
-  position:absolute; top:50%; left:50%; transform:translate(-50%,-100%);
-  width:46px; height:46px;
-  display:grid; place-items:center;
-}
-.map-visual .pin::before{
-  content:"📍"; font-size:2rem;
-  filter:drop-shadow(0 0 12px rgba(43,255,201,.7));
-  animation:bob 2.4s ease-in-out infinite;
-}
-@keyframes bob{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-8px); } }
-.map-visual .grid-lines{
+.map-visual .streets{
   position:absolute; inset:0;
   background-image:
-    linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
-  background-size:32px 32px;
+    linear-gradient(rgba(244,239,228,.06) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(244,239,228,.06) 2px, transparent 2px),
+    linear-gradient(rgba(244,239,228,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244,239,228,.03) 1px, transparent 1px);
+  background-size:120px 120px,120px 120px,30px 30px,30px 30px;
 }
-.map-visual .map-caption{
-  position:absolute; bottom:1rem; left:1rem; right:1rem;
-  font-size:.8rem; color:var(--text-low);
+.map-pin{
+  position:absolute; top:45%; left:50%; transform:translate(-50%,-50%);
+  display:grid; place-items:center;
+}
+.map-pin .ring{
+  position:absolute; width:70px; height:70px; border-radius:50%;
+  border:2px solid var(--red-hot);
+  animation:ping 2.2s var(--ease-out) infinite;
+}
+@keyframes ping{
+  0%{ transform:scale(.4); opacity:.9; }
+  100%{ transform:scale(1.5); opacity:0; }
+}
+.map-pin .core{
+  width:20px; height:20px; border-radius:50%;
+  background:var(--red-hot); border:3px solid var(--cream);
+  box-shadow:0 0 24px rgba(234,92,70,.9);
+}
+.map-caption{
+  position:absolute; left:1.4rem; right:1.4rem; bottom:1.4rem;
+  font-size:.82rem; color:var(--steel);
+  background:rgba(14,16,20,.72); border:1px solid var(--line);
+  border-radius:10px; padding:.8rem 1rem;
+  backdrop-filter:blur(6px);
 }
 
 /* =========================================================
    GALLERY
    ========================================================= */
-.gallery-grid{
-  display:grid;
-  grid-template-columns:repeat(3, 1fr);
-  gap:1.5rem;
-}
+.gallery-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1.6rem; }
 .gallery-card{
-  position:relative;
-  height:340px;
-  border-radius:var(--radius-md);
+  position:relative; height:380px;
+  border-radius:var(--radius-lg);
+  border:1px solid var(--line);
   overflow:hidden;
-  border:1px solid var(--border-glass);
-  display:flex; align-items:flex-end;
-  padding:1.5rem;
-  transition:transform .5s var(--ease-smooth), box-shadow .5s;
+  display:flex; align-items:flex-end; padding:1.6rem;
+  transition:transform .5s var(--ease-out), box-shadow .5s;
 }
 .gallery-card::before{
-  content:"";
-  position:absolute; inset:0;
-  transition:transform .6s var(--ease-smooth), opacity .5s;
+  content:""; position:absolute; inset:0;
+  transition:transform .65s var(--ease-out);
 }
-.g1::before{ background:linear-gradient(155deg, #16332b, #0b1210 60%), radial-gradient(circle at 70% 20%, rgba(43,255,201,.35), transparent 60%); }
-.g2::before{ background:linear-gradient(155deg, #33280f, #14100a 60%), radial-gradient(circle at 30% 25%, rgba(245,193,90,.4), transparent 60%); }
-.g3::before{ background:linear-gradient(155deg, #1a1c33, #0d0e18 60%), radial-gradient(circle at 60% 70%, rgba(120,140,255,.3), transparent 60%); }
-.gallery-card::after{
-  content:"";
-  position:absolute; inset:0;
-  background:linear-gradient(to top, rgba(0,0,0,.85), transparent 55%);
+.gal-1::before{ background:radial-gradient(80% 60% at 70% 25%, rgba(233,180,81,.5), transparent 65%), linear-gradient(165deg,#233a24,#0f1410 65%); }
+.gal-2::before{ background:radial-gradient(80% 60% at 30% 25%, rgba(217,79,59,.55), transparent 65%), linear-gradient(165deg,#3a2323,#140f0f 65%); }
+.gal-3::before{ background:radial-gradient(80% 60% at 60% 70%, rgba(93,138,217,.4), transparent 65%), linear-gradient(165deg,var(--navy),#0f1218 65%); }
+.gallery-card::after{ /* halftone + bottom fade */
+  content:""; position:absolute; inset:0;
+  background:
+    linear-gradient(to top, rgba(10,11,14,.92) 8%, transparent 55%),
+    radial-gradient(rgba(244,239,228,.05) 1px, transparent 1.5px);
+  background-size:100% 100%, 11px 11px;
 }
 .gallery-card:hover{
-  transform:translateY(-12px) rotate(-1deg);
-  box-shadow:0 35px 70px -25px rgba(0,0,0,.6);
+  transform:translateY(-12px) rotate(-.6deg);
+  box-shadow:0 40px 70px -25px rgba(0,0,0,.85), 0 0 0 1px rgba(233,180,81,.25);
 }
-.gallery-card:hover::before{ transform:scale(1.08); }
+.gallery-card:hover::before{ transform:scale(1.07); }
 .gallery-label{ position:relative; z-index:2; }
 .gallery-label .tag{
-  font-size:.7rem; text-transform:uppercase; letter-spacing:.12em; color:var(--teal); font-weight:700; margin-bottom:.3rem; display:block;
+  display:block; font-family:var(--font-varsity); font-size:.58rem;
+  letter-spacing:.26em; text-transform:uppercase; color:var(--gold);
+  margin-bottom:.45rem;
 }
-.gallery-label h3{ font-size:1.15rem; }
+.gallery-label h3{ font-size:1.5rem; }
 
 /* =========================================================
    TRADE & SELL
    ========================================================= */
-.trade-section .glass{
-  padding:var(--space-lg);
-  display:grid;
-  grid-template-columns:1.2fr .8fr;
-  gap:var(--space-lg);
-  align-items:center;
+.trade-panel{
   position:relative;
+  display:grid; grid-template-columns:1.15fr .85fr; gap:var(--space-lg);
+  align-items:center;
+  background:linear-gradient(170deg,var(--ink-2),#101319);
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  padding:3.4rem 3rem;
   overflow:hidden;
 }
-.trade-section .glass::before{
-  content:"";
-  position:absolute; top:-30%; right:-10%;
-  width:420px; height:420px; border-radius:50%;
-  background:radial-gradient(circle, rgba(245,193,90,.18), transparent 65%);
+.trade-panel::before{
+  content:""; position:absolute; top:-40%; right:-12%;
+  width:480px; height:480px; border-radius:50%;
+  background:radial-gradient(circle, rgba(233,180,81,.14), transparent 65%);
   pointer-events:none;
 }
-.trade-copy h2{ font-size:clamp(1.8rem,3vw,2.5rem); margin-bottom:1rem; }
-.trade-copy p{ font-size:1.05rem; margin-bottom:1.8rem; max-width:560px; }
-.trade-steps{ display:grid; gap:1.1rem; }
-.trade-step{ display:flex; gap:1rem; align-items:flex-start; }
-.trade-step .num{
-  flex:none; width:34px; height:34px; border-radius:50%;
-  display:grid; place-items:center;
-  font-weight:800; font-size:.85rem; color:#08110d;
-  background:linear-gradient(145deg, var(--teal), var(--gold));
+.trade-copy h2{ font-size:clamp(1.9rem,3.4vw,2.7rem); margin:.8rem 0 1.1rem; }
+.trade-copy>p{ max-width:54ch; margin-bottom:1.9rem; }
+.trade-steps{ display:grid; gap:1.15rem; position:relative; z-index:1; }
+.trade-step{
+  display:flex; gap:1.1rem; align-items:flex-start;
+  background:rgba(27,43,74,.3);
+  border:1px solid var(--navy-edge);
+  border-radius:var(--radius-md);
+  padding:1.15rem 1.3rem;
+  transition:transform .35s var(--ease-out), border-color .35s;
 }
-.trade-step h4{ font-size:1rem; color:var(--text-hi); margin-bottom:.2rem; }
+.trade-step:hover{ transform:translateX(6px); border-color:var(--gold); }
+.trade-step .num{
+  flex:none; width:38px; height:38px; border-radius:50%;
+  display:grid; place-items:center;
+  font-family:var(--font-varsity); font-size:.8rem; color:var(--cream);
+  background:var(--red); border:2px solid var(--cream);
+}
+.trade-step h4{ font-size:1rem; margin-bottom:.15rem; letter-spacing:.02em; }
 .trade-step p{ font-size:.88rem; margin:0; }
 
 /* =========================================================
-   REVIEWS
+   REVIEWS — graded-slab cards
    ========================================================= */
-.reviews-grid{
-  display:grid;
-  grid-template-columns:repeat(2, 1fr);
-  gap:1.75rem;
+.reviews-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:1.8rem; }
+.slab{
+  border-radius:18px;
+  border:1px solid rgba(244,239,228,.16);
+  background:linear-gradient(170deg, rgba(244,239,228,.045), rgba(244,239,228,.015));
+  padding:.85rem;
+  box-shadow:var(--shadow-card), inset 0 0 0 1px rgba(244,239,228,.04);
+  transition:transform .45s var(--ease-out), box-shadow .45s;
 }
-.review-card{
-  padding:2.2rem;
-  position:relative;
+.slab:hover{
+  transform:translateY(-8px) rotate(.4deg);
+  box-shadow:0 45px 80px -30px rgba(0,0,0,.9), inset 0 0 0 1px rgba(233,180,81,.14);
 }
-.review-stars{
+.slab-label{
+  display:flex; align-items:center; justify-content:space-between; gap:1rem;
+  background:var(--cream);
+  border-radius:10px 10px 3px 3px;
+  padding:.7rem 1rem;
+}
+.slab-label .who strong{
+  display:block; font-family:var(--font-display); font-size:1rem;
+  color:var(--navy); text-transform:uppercase; letter-spacing:.04em; line-height:1.1;
+}
+.slab-label .who span{
+  font-family:var(--font-varsity); font-size:.55rem; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--red);
+}
+.slab-grade{
+  flex:none; text-align:center;
+  background:var(--navy); color:var(--cream);
+  border-radius:7px; padding:.35rem .7rem;
+}
+.slab-grade b{
+  display:block; font-family:var(--font-display); font-size:1.15rem; line-height:1;
   color:var(--gold);
-  letter-spacing:.15em;
-  font-size:1.1rem;
-  margin-bottom:1rem;
 }
+.slab-grade i{
+  font-style:normal; font-family:var(--font-varsity); font-size:.44rem;
+  letter-spacing:.2em; text-transform:uppercase;
+}
+.slab-body{ padding:1.7rem 1.3rem 1.2rem; }
+.review-stars{ color:var(--gold); letter-spacing:.22em; font-size:1.05rem; margin-bottom:1rem; }
 .review-quote{
-  font-size:1.08rem;
-  color:var(--text-hi);
-  font-style:italic;
-  margin-bottom:1.5rem;
-  line-height:1.55;
+  color:var(--cream); font-size:1.1rem; line-height:1.6; font-weight:500;
+  max-width:46ch;
 }
-.review-meta{ display:flex; align-items:center; gap:.8rem; }
-.review-avatar{
-  width:42px; height:42px; border-radius:50%;
-  background:linear-gradient(145deg, var(--teal), var(--gold));
-  display:grid; place-items:center;
-  font-weight:800; color:#08110d; font-size:.9rem;
+.slab-cert{
+  margin-top:1.5rem;
+  font-family:var(--font-varsity); font-size:.52rem; letter-spacing:.24em;
+  text-transform:uppercase; color:var(--steel-dim);
+  display:flex; justify-content:space-between;
 }
-.review-meta strong{ display:block; color:var(--text-hi); font-size:.9rem; }
-.review-meta span{ font-size:.78rem; color:var(--text-low); }
 
 /* =========================================================
-   FOOTER CTA
+   CTA FOOTER
    ========================================================= */
 .cta-footer{
   text-align:center;
-  padding-top:var(--space-xl);
-  padding-bottom:var(--space-lg);
-  position:relative;
+  padding:var(--space-xl) 0 var(--space-lg);
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 115%, rgba(217,79,59,.28), transparent 70%),
+    radial-gradient(ellipse 55% 40% at 50% 0%, rgba(27,43,74,.55), transparent 70%);
 }
-.cta-footer::before{
-  content:"";
-  position:absolute; top:0; left:50%; transform:translateX(-50%);
-  width:80%; height:100%;
-  background:radial-gradient(ellipse at top, rgba(43,255,201,.14), transparent 65%);
-  pointer-events:none; z-index:0;
-}
-.cta-footer h2{
-  font-size:clamp(2.1rem, 4vw, 3.4rem);
-  margin-bottom:1rem;
-  position:relative; z-index:1;
-}
-.cta-footer .hero-sub{ margin-inline:auto; text-align:center; position:relative; z-index:1; }
-.cta-buttons{
-  display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;
-  margin-top:var(--space-md);
-  position:relative; z-index:1;
-}
+.cta-footer h2{ font-size:clamp(2.4rem,5.4vw,4.2rem); margin:1rem 0; }
+.cta-footer h2 em{ font-style:normal; color:var(--red-hot); }
+.cta-footer p{ max-width:48ch; margin:0 auto 2.4rem; }
+.cta-buttons{ display:flex; justify-content:center; gap:1.1rem; flex-wrap:wrap; }
 
 .site-footer{
-  border-top:1px solid var(--border-glass);
-  padding:2.5rem 0;
-  display:flex; justify-content:space-between; align-items:center;
-  flex-wrap:wrap; gap:1rem;
-  font-size:.82rem; color:var(--text-low);
+  border-top:1px solid var(--line);
+  padding:2.4rem 0;
+  font-size:.82rem; color:var(--steel-dim);
 }
-.site-footer .footer-links{ display:flex; gap:1.5rem; }
-.site-footer a:hover{ color:var(--teal); }
+.site-footer .container{
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;
+}
+.footer-links{ display:flex; gap:1.6rem; }
+.footer-links a{ transition:color .25s; }
+.footer-links a:hover{ color:var(--gold); }
 
 /* =========================================================
    RESPONSIVE
    ========================================================= */
-@media (max-width: 980px){
-  .hero-inner{ grid-template-columns:1fr; }
-  .hero-stage{ height:420px; order:-1; }
-  .highlights-grid{ grid-template-columns:1fr; }
-  .about-section .container{ grid-template-columns:1fr; }
-  .hours-panel{ grid-template-columns:1fr; padding:var(--space-md); }
-  .gallery-grid{ grid-template-columns:1fr 1fr; }
-  .trade-section .glass{ grid-template-columns:1fr; padding:var(--space-md); }
-  .reviews-grid{ grid-template-columns:1fr; }
+@media (max-width:980px){
   .nav-links{ display:none; }
+  .highlights-grid{ grid-template-columns:1fr; }
+  .about .container{ grid-template-columns:1fr; }
+  .about-visual{ height:340px; }
+  .hours-panel{ grid-template-columns:1fr; }
+  .map-visual{ min-height:320px; }
+  .gallery-grid{ grid-template-columns:1fr 1fr; }
+  .trade-panel{ grid-template-columns:1fr; padding:2.4rem 1.8rem; }
+  .reviews-grid{ grid-template-columns:1fr; }
 }
-
-@media (max-width: 600px){
+@media (max-width:620px){
+  section{ padding:5.5rem 0; }
   .gallery-grid{ grid-template-columns:1fr; }
+  .scoreboard{ padding:2rem 1.4rem; }
   .cta-buttons{ flex-direction:column; align-items:stretch; }
-  .nav-cta .btn-secondary{ display:none; }
-  .card-1{ transform:translate3d(-70px,-20px,0) rotate(-10deg) scale(.85); }
-  .card-3{ transform:translate3d(70px,-5px,-20px) rotate(12deg) scale(.85); }
+  .hero-badges{ gap:1.8rem; }
+  .fan-stage{ height:230px; }
 }
 
-/* Reduced motion */
-@media (prefers-reduced-motion: reduce){
-  *{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important; }
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+    scroll-behavior:auto !important;
+  }
+  .ticker-track{ animation:none; }
+  .reveal{ opacity:1; transform:none; }
 }
 </style>
 </head>
 <body>
 
+<div class="progress" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
 <!-- ===================== NAV ===================== -->
 <header class="site-nav" id="siteNav">
   <div class="container nav-inner">
-    <a href="#top" class="brand">
-      <span class="brand-mark" aria-hidden="true">S</span>
-      Startown Cards
+    <a href="#top" class="brand" aria-label="Startown Cards — back to top">
+      <span class="b1">Startown</span>
+      <span class="b2">Cards</span>
     </a>
     <nav class="nav-links" aria-label="Primary">
       <a href="#highlights">Shop</a>
       <a href="#about">About</a>
       <a href="#gallery">Gallery</a>
       <a href="#trade">Trade &amp; Sell</a>
-      <a href="#hours">Hours &amp; Location</a>
       <a href="#reviews">Reviews</a>
     </nav>
     <div class="nav-cta">
-      <a href="#hours" class="btn btn-secondary">Get Directions</a>
       <a href="#hours" class="btn btn-primary">Visit the Shop</a>
     </div>
   </div>
@@ -752,106 +806,161 @@ section{ position:relative; padding:var(--space-xl) 0; }
 <main id="top">
 
   <!-- ===================== HERO ===================== -->
-  <section class="hero" id="hero">
+  <section class="hero" id="hero" aria-label="Startown Cards introduction">
     <canvas id="particle-field" aria-hidden="true"></canvas>
-    <div class="container hero-inner">
-      <div class="hero-copy">
-        <p class="eyebrow">Lincolnton, NC · Downtown Court Square</p>
-        <h1>Startown Cards — Lincolnton&rsquo;s Home for <span class="grad-text">Sports Cards &amp; Pokémon</span> Collectibles</h1>
-        <p class="hero-sub">From booster packs to graded grails&mdash;your local hub for trading, buying, and collecting.</p>
-        <div class="hero-ctas">
-          <a href="#hours" class="btn btn-primary" data-scroll>Visit the Shop</a>
-          <a href="#trade" class="btn btn-secondary" data-scroll>Trade &amp; Sell Cards</a>
-        </div>
-        <div class="hero-badges">
-          <div class="hero-badge"><strong>7</strong><span>Days a Week</span></div>
-          <div class="hero-badge"><strong>1000+</strong><span>Cards In Stock</span></div>
-          <div class="hero-badge"><strong>5.0★</strong><span>Local Rating</span></div>
-        </div>
+
+    <div class="hero-inner">
+      <p class="eyebrow center">Downtown Lincolnton &middot; North Carolina</p>
+
+      <!-- Arched varsity wordmark (echoes the shop logo) -->
+      <div class="wordmark" id="wordmark" aria-hidden="true">
+        <svg viewBox="0 0 1000 400" role="presentation" focusable="false">
+          <defs>
+            <path id="arcTop" d="M 40 235 Q 500 45 960 235" fill="none"/>
+            <path id="arcBot" d="M 175 375 Q 500 300 825 375" fill="none"/>
+          </defs>
+          <!-- STARTOWN : cream sticker stroke → navy stroke → red fill -->
+          <text font-family="Anton, Arial Narrow, sans-serif" font-size="118" letter-spacing="6"
+                fill="none" stroke="#F4EFE4" stroke-width="30" stroke-linejoin="round">
+            <textPath href="#arcTop" startOffset="50%" text-anchor="middle">STARTOWN</textPath>
+          </text>
+          <text font-family="Anton, Arial Narrow, sans-serif" font-size="118" letter-spacing="6"
+                fill="#D94F3B" stroke="#1B2B4A" stroke-width="12" stroke-linejoin="round" paint-order="stroke">
+            <textPath href="#arcTop" startOffset="50%" text-anchor="middle">STARTOWN</textPath>
+          </text>
+          <!-- CARDS : cream sticker stroke → navy stroke → cream fill -->
+          <text font-family="Anton, Arial Narrow, sans-serif" font-size="128" letter-spacing="14"
+                fill="none" stroke="#F4EFE4" stroke-width="30" stroke-linejoin="round">
+            <textPath href="#arcBot" startOffset="50%" text-anchor="middle">CARDS</textPath>
+          </text>
+          <text font-family="Anton, Arial Narrow, sans-serif" font-size="128" letter-spacing="14"
+                fill="#F4EFE4" stroke="#1B2B4A" stroke-width="12" stroke-linejoin="round" paint-order="stroke">
+            <textPath href="#arcBot" startOffset="50%" text-anchor="middle">CARDS</textPath>
+          </text>
+        </svg>
       </div>
 
-      <div class="hero-stage" id="heroStage">
-        <div class="card-stack" id="cardStack">
-          <div class="holo-card card-1" data-depth="0.4">
-            <div class="card-face">
-              <span class="card-eyebrow">Sports Cards</span>
-              <span class="card-title">Rookie&nbsp;Chase</span>
-              <div class="card-glow-orb" aria-hidden="true"></div>
-              <div class="card-foot"><span>Startown</span><span>#001</span></div>
-            </div>
-          </div>
-          <div class="holo-card card-2" data-depth="0.7">
-            <div class="card-face">
-              <span class="card-eyebrow">Pokémon TCG</span>
-              <span class="card-title">Full&nbsp;Art&nbsp;Pull</span>
-              <div class="card-glow-orb" aria-hidden="true"></div>
-              <div class="card-foot"><span>Startown</span><span>#002</span></div>
-            </div>
-          </div>
-          <div class="holo-card card-3" data-depth="0.5">
-            <div class="card-face">
-              <span class="card-eyebrow">Graded Slab</span>
-              <span class="card-title">Collector&nbsp;Grail</span>
-              <div class="card-glow-orb" aria-hidden="true"></div>
-              <div class="card-foot"><span>Startown</span><span>#003</span></div>
-            </div>
-          </div>
-        </div>
+      <h1>
+        <span class="visually-hidden">Startown Cards — </span>
+        <span class="hero-tag" id="heroTag">Lincolnton&rsquo;s Home for Sports Cards &amp; Pok&eacute;mon Collectibles</span>
+      </h1>
+      <p class="hero-sub" id="heroSub">From booster packs to graded grails&mdash;your local hub for trading, buying, and collecting.</p>
+
+      <div class="hero-ctas" id="heroCtas">
+        <a href="#hours" class="btn btn-primary">Visit the Shop</a>
+        <a href="#trade" class="btn btn-gold">Trade &amp; Sell Cards</a>
+      </div>
+
+      <div class="hero-badges" id="heroBadges">
+        <div class="hero-badge"><strong>7 Days</strong><span>Open Every Week</span></div>
+        <div class="hero-badge"><strong>1,000+</strong><span>Singles In Stock</span></div>
+        <div class="hero-badge"><strong>5.0 ★</strong><span>Community Rated</span></div>
       </div>
     </div>
 
-    <div class="scroll-cue" aria-hidden="true">
-      <span>Scroll</span>
-      <div class="dot-track"></div>
+    <!-- Fanned hand of holo cards -->
+    <div class="fan-stage" aria-hidden="true">
+      <div class="card-fan" id="cardFan">
+        <div class="fan-card" style="--art-glow:rgba(233,180,81,.8)">
+          <div class="fan-face">
+            <div class="art"></div>
+            <div><span class="set">Startown Series I</span><div class="name">Rookie Chase</div></div>
+            <div class="foot"><span>Holo</span><span>№ 001</span></div>
+          </div>
+        </div>
+        <div class="fan-card" style="--art-glow:rgba(217,79,59,.8)">
+          <div class="fan-face">
+            <div class="art"></div>
+            <div><span class="set">Startown Series I</span><div class="name">Full Art Pull</div></div>
+            <div class="foot"><span>Holo</span><span>№ 002</span></div>
+          </div>
+        </div>
+        <div class="fan-card" style="--art-glow:rgba(244,239,228,.75)">
+          <div class="fan-face">
+            <div class="art"></div>
+            <div><span class="set">Startown Series I</span><div class="name">Graded Grail</div></div>
+            <div class="foot"><span>Holo</span><span>№ 003</span></div>
+          </div>
+        </div>
+        <div class="fan-card" style="--art-glow:rgba(93,138,217,.8)">
+          <div class="fan-face">
+            <div class="art"></div>
+            <div><span class="set">Startown Series I</span><div class="name">Booster Box</div></div>
+            <div class="foot"><span>Holo</span><span>№ 004</span></div>
+          </div>
+        </div>
+        <div class="fan-card" style="--art-glow:rgba(233,180,81,.8)">
+          <div class="fan-face">
+            <div class="art"></div>
+            <div><span class="set">Startown Series I</span><div class="name">Vintage Find</div></div>
+            <div class="foot"><span>Holo</span><span>№ 005</span></div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
+  <!-- ===================== TICKER ===================== -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="tickerTrack">
+      <span>Buy &middot; Sell &middot; Trade</span>
+      <span>Sports Cards</span>
+      <span>Pok&eacute;mon TCG</span>
+      <span>Graded Slabs</span>
+      <span>Booster Boxes</span>
+      <span>Fair Offers Daily</span>
+      <span>105 Court Sq &middot; Lincolnton NC</span>
+    </div>
+  </div>
+
   <!-- ===================== HIGHLIGHTS ===================== -->
-  <section id="highlights">
+  <section id="highlights" class="highlights">
     <div class="container">
       <div class="section-head reveal">
         <p class="eyebrow">What We Carry</p>
-        <h2>Everything a collector needs, under one roof.</h2>
+        <h2>Everything a collector needs, under one roof</h2>
       </div>
       <div class="highlights-grid">
-        <div class="highlight-card glass reveal">
-          <div class="highlight-icon" aria-hidden="true">🏆</div>
+        <article class="highlight-card reveal">
+          <span class="highlight-icon" aria-hidden="true">🏆</span>
+          <span class="highlight-num">Card 01 / 03</span>
           <h3>Sports Cards</h3>
           <p>From rookies to legends, find packs, singles, and slabs for every fan.</p>
-        </div>
-        <div class="highlight-card glass reveal">
-          <div class="highlight-icon" aria-hidden="true">⚡</div>
-          <h3>Pokémon &amp; TCG</h3>
+        </article>
+        <article class="highlight-card reveal">
+          <span class="highlight-icon" aria-hidden="true">⚡</span>
+          <span class="highlight-num">Card 02 / 03</span>
+          <h3>Pok&eacute;mon &amp; TCG</h3>
           <p>Booster boxes, singles, and chase cards for trainers of all levels.</p>
-        </div>
-        <div class="highlight-card glass reveal">
-          <div class="highlight-icon" aria-hidden="true">🤝</div>
+        </article>
+        <article class="highlight-card reveal">
+          <span class="highlight-icon" aria-hidden="true">🤝</span>
+          <span class="highlight-num">Card 03 / 03</span>
           <h3>Buy, Sell &amp; Trade</h3>
           <p>Bring your collection&mdash;get fair offers, trades, and honest advice.</p>
-        </div>
+        </article>
       </div>
     </div>
   </section>
 
   <!-- ===================== ABOUT ===================== -->
-  <section id="about">
+  <section id="about" class="about">
     <div class="container">
-      <div class="about-visual reveal" role="img" aria-label="Decorative holographic Startown Cards emblem">
-        <div class="badge-ring">
-          <div class="badge-core">Startown<br>Cards Co.</div>
-        </div>
+      <div class="about-visual reveal" role="img" aria-label="Decorative varsity pennant reading Home Team">
+        <div class="halftone" aria-hidden="true"></div>
+        <div class="pennant"><span>Home<br>Team</span></div>
+        <span class="est-badge">Downtown Lincolnton &middot; Court Square</span>
       </div>
       <div class="about-copy reveal">
         <p class="eyebrow">Our Story</p>
-        <h2>A local hobby shop, built for real collectors.</h2>
-        <p>Located beside Court Street Grille and Break Out &amp; Smash in the heart of downtown Lincolnton, Startown Cards is your local destination for sports cards, Pokémon, and hobby collectibles.</p>
+        <h2 style="font-size:clamp(1.9rem,3.4vw,2.7rem); margin:.8rem 0 1.2rem;">A local card shop, built for real collectors</h2>
+        <p>Located beside <strong>Court Street Grille</strong> and <strong>Break Out &amp; Smash</strong> in the heart of downtown Lincolnton, Startown Cards is your local destination for sports cards, Pok&eacute;mon, and hobby collectibles.</p>
         <p>We proudly carry a wide selection of packs, singles, and accessories for collectors, players, and fans&mdash;curated with the same care we&rsquo;d want as customers ourselves.</p>
-        <p>Stop in for a welcoming environment, fair pricing, and a genuinely chill vibe. This is downtown Lincolnton&rsquo;s spot to rip packs, trade grails, and talk shop with people who get it.</p>
+        <p>Stop in for a <strong>welcoming environment</strong>, <strong>fair pricing</strong>, and a genuinely chill vibe. This is Lincolnton&rsquo;s spot to rip packs, trade grails, and talk shop with people who get it.</p>
         <div class="pill-row">
           <span class="pill">Fair Pricing</span>
-          <span class="pill">Local &amp; Community-First</span>
+          <span class="pill">Community First</span>
           <span class="pill">Chill Vibe</span>
-          <span class="pill">Downtown Lincolnton</span>
         </div>
       </div>
     </div>
@@ -860,37 +969,37 @@ section{ position:relative; padding:var(--space-xl) 0; }
   <!-- ===================== HOURS & LOCATION ===================== -->
   <section id="hours" class="hours-section">
     <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow">Hours &amp; Location</p>
-        <h2>Come rip packs with us.</h2>
+      <div class="section-head center reveal">
+        <p class="eyebrow center">Hours &amp; Location</p>
+        <h2>Come rip packs with us</h2>
       </div>
 
-      <div class="hours-panel glass reveal">
-        <div class="address-block">
-          <div class="status-row">
-            <span class="status-dot" id="statusDot"></span>
-            <span id="statusText">Checking hours&hellip;</span>
-          </div>
+      <div class="hours-panel reveal">
+        <div class="scoreboard">
+          <p class="status-row"><span class="status-dot" id="statusDot"></span><span id="statusText">Checking hours&hellip;</span></p>
           <h3>Startown Cards</h3>
-          <address>105 Court Sq, Ste 103<br>Lincolnton, NC 28092</address>
+          <address>105 Court Sq, Ste 103 &middot; Lincolnton, NC 28092</address>
 
           <div class="hours-grid" id="hoursGrid">
-            <div class="row" data-day="1"><span>Monday</span><span>2:00 PM &ndash; 6:00 PM</span></div>
-            <div class="row" data-day="2"><span>Tuesday</span><span>12:00 PM &ndash; 8:00 PM</span></div>
-            <div class="row" data-day="3"><span>Wednesday</span><span>12:00 PM &ndash; 8:00 PM</span></div>
-            <div class="row" data-day="4"><span>Thursday</span><span>12:00 PM &ndash; 8:00 PM</span></div>
-            <div class="row" data-day="5"><span>Friday</span><span>11:00 AM &ndash; 10:00 PM</span></div>
-            <div class="row" data-day="6"><span>Saturday</span><span>11:00 AM &ndash; 10:00 PM</span></div>
-            <div class="row" data-day="0"><span>Sunday</span><span>2:00 PM &ndash; 6:00 PM</span></div>
+            <div class="row" data-day="1"><span class="day">Mon</span><span class="time">2:00 PM &ndash; 6:00 PM</span></div>
+            <div class="row" data-day="2"><span class="day">Tue</span><span class="time">12:00 PM &ndash; 8:00 PM</span></div>
+            <div class="row" data-day="3"><span class="day">Wed</span><span class="time">12:00 PM &ndash; 8:00 PM</span></div>
+            <div class="row" data-day="4"><span class="day">Thu</span><span class="time">12:00 PM &ndash; 8:00 PM</span></div>
+            <div class="row" data-day="5"><span class="day">Fri</span><span class="time">11:00 AM &ndash; 10:00 PM</span></div>
+            <div class="row" data-day="6"><span class="day">Sat</span><span class="time">11:00 AM &ndash; 10:00 PM</span></div>
+            <div class="row" data-day="0"><span class="day">Sun</span><span class="time">2:00 PM &ndash; 6:00 PM</span></div>
           </div>
 
-          <a href="https://www.google.com/maps/search/?api=1&query=105+Court+Sq+Ste+103+Lincolnton+NC+28092" target="_blank" rel="noopener" class="btn btn-primary">Get Directions</a>
+          <a class="btn btn-gold" target="_blank" rel="noopener"
+             href="https://www.google.com/maps/search/?api=1&query=105+Court+Sq+Ste+103+Lincolnton+NC+28092">
+            Get Directions
+          </a>
         </div>
 
-        <div class="map-visual" aria-label="Map preview of Startown Cards location in downtown Lincolnton, NC">
-          <div class="grid-lines" aria-hidden="true"></div>
-          <div class="pin" aria-hidden="true"></div>
-          <p class="map-caption">105 Court Sq, Ste 103 &middot; Downtown Lincolnton, NC &middot; Beside Court Street Grille &amp; Break Out &amp; Smash</p>
+        <div class="map-visual" role="img" aria-label="Stylized map marking Startown Cards on Court Square in downtown Lincolnton">
+          <div class="streets" aria-hidden="true"></div>
+          <div class="map-pin" aria-hidden="true"><span class="ring"></span><span class="core"></span></div>
+          <p class="map-caption">Court Square, downtown Lincolnton &mdash; beside Court Street Grille &amp; Break Out &amp; Smash.</p>
         </div>
       </div>
     </div>
@@ -901,22 +1010,22 @@ section{ position:relative; padding:var(--space-xl) 0; }
     <div class="container">
       <div class="section-head reveal">
         <p class="eyebrow">Featured Experiences</p>
-        <h2>A shop that&rsquo;s worth the trip.</h2>
+        <h2>A shop worth the trip</h2>
       </div>
       <div class="gallery-grid">
-        <div class="gallery-card g1 reveal" tabindex="0">
+        <div class="gallery-card gal-1 reveal" tabindex="0">
           <div class="gallery-label">
-            <span class="tag">Pokémon Showcase</span>
+            <span class="tag">Pok&eacute;mon Showcase</span>
             <h3>Yoshi Full Art</h3>
           </div>
         </div>
-        <div class="gallery-card g2 reveal" tabindex="0">
+        <div class="gallery-card gal-2 reveal" tabindex="0">
           <div class="gallery-label">
-            <span class="tag">Pick Your Pull</span>
+            <span class="tag">Pick Your Next Pull</span>
             <h3>Booster Packs Wall</h3>
           </div>
         </div>
-        <div class="gallery-card g3 reveal" tabindex="0">
+        <div class="gallery-card gal-3 reveal" tabindex="0">
           <div class="gallery-label">
             <span class="tag">Deals in Real Time</span>
             <h3>Trade &amp; Sell Table</h3>
@@ -929,12 +1038,12 @@ section{ position:relative; padding:var(--space-xl) 0; }
   <!-- ===================== TRADE & SELL ===================== -->
   <section id="trade">
     <div class="container">
-      <div class="glass reveal">
+      <div class="trade-panel reveal">
         <div class="trade-copy">
           <p class="eyebrow">Trade &amp; Sell</p>
           <h2>Bring your collection. Leave with a fair deal.</h2>
           <p>Need to sell or trade cards? Bring your collection&mdash;our team will walk you through fair offers, trades, and options. Whether you&rsquo;re moving bulk or chasing a specific card, Startown Cards makes it easy.</p>
-          <a href="#hours" class="btn btn-secondary" data-scroll>Plan Your Trade Visit</a>
+          <a href="#hours" class="btn btn-primary">Plan Your Trade Visit</a>
         </div>
         <div class="trade-steps">
           <div class="trade-step">
@@ -954,49 +1063,55 @@ section{ position:relative; padding:var(--space-xl) 0; }
     </div>
   </section>
 
-  <!-- ===================== REVIEWS ===================== -->
+  <!-- ===================== REVIEWS — graded slabs ===================== -->
   <section id="reviews">
     <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow">From the Community</p>
-        <h2>What collectors are saying.</h2>
+      <div class="section-head center reveal">
+        <p class="eyebrow center">From the Community</p>
+        <h2>Gem-mint reviews</h2>
       </div>
       <div class="reviews-grid">
-        <div class="review-card glass reveal">
-          <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
-          <p class="review-quote">&ldquo;High key a chill place. I&rsquo;d recommend it if you need to sell or trade cards. Thanks Max.&rdquo;</p>
-          <div class="review-meta">
-            <div class="review-avatar" aria-hidden="true">A</div>
-            <div>
+        <article class="slab reveal">
+          <div class="slab-label">
+            <div class="who">
               <strong>Austin C.</strong>
               <span>Lincolnton, NC &middot; Jul 13, 2026</span>
             </div>
+            <div class="slab-grade"><b>10</b><i>Gem&nbsp;MT</i></div>
           </div>
-        </div>
-        <div class="review-card glass reveal">
-          <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
-          <p class="review-quote">&ldquo;Shop had no Pokémon cards&hellip; because I bought them all! Environment was welcoming, pricing was fair, and I even sold and traded cards for a great offer. I&rsquo;ll be back for more.&rdquo;</p>
-          <div class="review-meta">
-            <div class="review-avatar" aria-hidden="true">S</div>
-            <div>
+          <div class="slab-body">
+            <p class="review-stars" aria-label="Rated 5 out of 5 stars">★★★★★</p>
+            <blockquote class="review-quote">&ldquo;High key a chill place. I&rsquo;d recommend it if you need to sell or trade cards. Thanks Max.&rdquo;</blockquote>
+            <p class="slab-cert"><span>Startown Authentic</span><span>Cert № 0001</span></p>
+          </div>
+        </article>
+        <article class="slab reveal">
+          <div class="slab-label">
+            <div class="who">
               <strong>Shay R.</strong>
               <span>North Carolina &middot; Dec 30, 2025</span>
             </div>
+            <div class="slab-grade"><b>10</b><i>Gem&nbsp;MT</i></div>
           </div>
-        </div>
+          <div class="slab-body">
+            <p class="review-stars" aria-label="Rated 5 out of 5 stars">★★★★★</p>
+            <blockquote class="review-quote">&ldquo;Shop had no Pok&eacute;mon cards&hellip; because I bought them all! Environment was welcoming, pricing was fair, and I even sold and traded cards for a great offer. I&rsquo;ll be back for more.&rdquo;</blockquote>
+            <p class="slab-cert"><span>Startown Authentic</span><span>Cert № 0002</span></p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
   <!-- ===================== CTA FOOTER ===================== -->
-  <section class="cta-footer">
-    <div class="container">
-      <p class="eyebrow" style="justify-content:center; display:flex;">Level Up</p>
-      <h2>Ready to Rip Your Next Pack?</h2>
-      <p class="hero-sub">Stop by Startown Cards in downtown Lincolnton and level up your collection.</p>
+  <section class="cta-footer" aria-label="Visit Startown Cards">
+    <div class="container reveal">
+      <p class="eyebrow center">Level Up</p>
+      <h2>Ready to rip your <em>next pack?</em></h2>
+      <p>Stop by Startown Cards in downtown Lincolnton and level up your collection.</p>
       <div class="cta-buttons">
-        <a href="#hours" class="btn btn-primary" data-scroll>View Hours &amp; Location</a>
-        <a href="#" class="btn btn-ghost" target="_blank" rel="noopener">Follow on Socials</a>
+        <a href="#hours" class="btn btn-primary">View Hours &amp; Location</a>
+        <a href="#" class="btn btn-outline" rel="noopener">Follow on Socials</a>
       </div>
     </div>
   </section>
@@ -1005,10 +1120,10 @@ section{ position:relative; padding:var(--space-xl) 0; }
 
 <!-- ===================== SITE FOOTER ===================== -->
 <footer class="site-footer">
-  <div class="container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
-    <span>&copy; <span id="year"></span> Startown Cards &middot; Lincolnton, NC</span>
+  <div class="container">
+    <span>&copy; <span id="year"></span> Startown Cards &middot; 105 Court Sq, Ste 103, Lincolnton, NC 28092</span>
     <div class="footer-links">
-      <a href="#hours">Hours &amp; Location</a>
+      <a href="#hours">Hours</a>
       <a href="#trade">Trade &amp; Sell</a>
       <a href="#reviews">Reviews</a>
     </div>
@@ -1017,44 +1132,49 @@ section{ position:relative; padding:var(--space-xl) 0; }
 
 <script>
 /* =========================================================
-   NAV: scrolled state + smooth-scroll anchors
+   HELPERS
+   ========================================================= */
+const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isTouch = matchMedia('(hover: none)').matches;
+
+/* =========================================================
+   NAV — scrolled state, smooth anchors, scroll progress
    ========================================================= */
 const siteNav = document.getElementById('siteNav');
+const progress = document.querySelector('.progress');
+
 window.addEventListener('scroll', () => {
   siteNav.classList.toggle('scrolled', window.scrollY > 40);
-}, { passive:true });
+  const max = document.documentElement.scrollHeight - innerHeight;
+  progress.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + '%';
+}, { passive: true });
 
 document.querySelectorAll('a[href^="#"]').forEach(link => {
   link.addEventListener('click', (e) => {
     const id = link.getAttribute('href');
-    if (id.length > 1) {
-      const target = document.querySelector(id);
-      if (target) {
-        e.preventDefault();
-        target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
-      }
-    }
+    if (id.length < 2) return;
+    const target = document.querySelector(id);
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
   });
 });
 
-function prefersReducedMotion(){
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-}
+document.getElementById('year').textContent = new Date().getFullYear();
 
 /* =========================================================
-   HOURS & LOCATION: open/closed indicator (local time)
+   TICKER — duplicate track content for a seamless loop
+   ========================================================= */
+(function ticker(){
+  const track = document.getElementById('tickerTrack');
+  track.innerHTML += track.innerHTML;
+})();
+
+/* =========================================================
+   HOURS — Open Now / Closed indicator (visitor's local time)
    ========================================================= */
 (function hoursStatus(){
-  const HOURS = {
-    0: [14, 18],   // Sun 2pm-6pm
-    1: [14, 18],   // Mon 2pm-6pm
-    2: [12, 20],   // Tue 12pm-8pm
-    3: [12, 20],   // Wed 12pm-8pm
-    4: [12, 20],   // Thu 12pm-8pm
-    5: [11, 22],   // Fri 11am-10pm
-    6: [11, 22],   // Sat 11am-10pm
-  };
-
+  const HOURS = { 0:[14,18], 1:[14,18], 2:[12,20], 3:[12,20], 4:[12,20], 5:[11,22], 6:[11,22] };
   const now = new Date();
   const day = now.getDay();
   const hour = now.getHours() + now.getMinutes() / 60;
@@ -1063,153 +1183,172 @@ function prefersReducedMotion(){
 
   const dot = document.getElementById('statusDot');
   const text = document.getElementById('statusText');
-
-  if (isOpen) {
-    dot.classList.add('open');
-    text.textContent = 'Open Now';
-  } else {
-    dot.classList.add('closed');
-    text.textContent = 'Closed Now';
-  }
+  dot.classList.add(isOpen ? 'open' : 'closed');
+  text.textContent = isOpen ? 'Open Now' : 'Closed Now';
 
   const row = document.querySelector(`.hours-grid .row[data-day="${day}"]`);
   if (row) row.classList.add('today');
 })();
 
-document.getElementById('year').textContent = new Date().getFullYear();
-
 /* =========================================================
-   HERO: 3D card stack — mousemove parallax
+   HERO — fanned card hand: 3D mouse parallax + holo sheen
    ========================================================= */
-(function heroParallax(){
-  const stage = document.getElementById('heroStage');
-  const stack = document.getElementById('cardStack');
-  const cards = stack.querySelectorAll('.holo-card');
-  if (!stage || prefersReducedMotion()) return;
+(function cardFan(){
+  const fan = document.getElementById('cardFan');
+  const cards = [...fan.querySelectorAll('.fan-card')];
+  const n = cards.length;
 
-  const baseTransforms = [
-    { x:-120, y:-30, z:0, r:-10 },
-    { x:0, y:10, z:40, r:3 },
-    { x:120, y:-10, z:-20, r:12 },
-  ];
-
-  let targetX = 0, targetY = 0, curX = 0, curY = 0;
-
-  stage.addEventListener('mousemove', (e) => {
-    const rect = stage.getBoundingClientRect();
-    targetX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-    targetY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+  // Static fan layout (also the resting state)
+  const spread = 21;      // degrees between cards
+  const lift = 26;        // px vertical arc
+  cards.forEach((card, i) => {
+    const o = i - (n - 1) / 2;                 // -2..2
+    card.dataset.rot = o * spread;
+    card.dataset.ty = Math.abs(o) * lift;
+    card.style.zIndex = 10 - Math.abs(o);
+    card.style.transform = `rotate(${o * spread}deg) translateY(${Math.abs(o) * lift}px)`;
   });
-  stage.addEventListener('mouseleave', () => { targetX = 0; targetY = 0; });
 
-  function animate(){
-    curX += (targetX - curX) * 0.06;
-    curY += (targetY - curY) * 0.06;
+  if (reducedMotion() || isTouch) return;
 
-    cards.forEach((card, i) => {
-      const depth = parseFloat(card.dataset.depth) || 0.5;
-      const b = baseTransforms[i];
-      const rotY = curX * 14 * depth;
-      const rotX = -curY * 14 * depth;
-      const tx = b.x + curX * 18 * depth;
-      const ty = b.y + curY * 14 * depth;
-      card.style.transform =
-        `translate3d(${tx}px, ${ty}px, ${b.z}px) rotate(${b.r}deg) rotateY(${rotY}deg) rotateX(${rotX}deg)`;
+  let tx = 0, ty = 0, cx = 0, cy = 0;
+  window.addEventListener('mousemove', (e) => {
+    tx = (e.clientX / innerWidth - 0.5) * 2;
+    ty = (e.clientY / innerHeight - 0.5) * 2;
+  }, { passive: true });
+
+  (function animate(){
+    cx += (tx - cx) * 0.055;
+    cy += (ty - cy) * 0.055;
+
+    fan.style.transform = `rotateY(${cx * 10}deg) rotateX(${-cy * 7}deg)`;
+    cards.forEach((card) => {
+      card.style.setProperty('--shx', (50 + cx * 45) + '%');
+      card.style.setProperty('--shy', (38 + cy * 35) + '%');
     });
-
     requestAnimationFrame(animate);
-  }
-  animate();
+  })();
 })();
 
 /* =========================================================
-   HERO: lightweight particle field
+   HERO — subtle ember particle field
    ========================================================= */
-(function particleField(){
+(function particles(){
   const canvas = document.getElementById('particle-field');
-  if (!canvas) return;
   const ctx = canvas.getContext('2d');
-  let w, h, particles;
-  const reduced = prefersReducedMotion();
+  if (reducedMotion()) return;
+  let w, h, dots;
 
   function resize(){
     w = canvas.width = canvas.offsetWidth * devicePixelRatio;
     h = canvas.height = canvas.offsetHeight * devicePixelRatio;
   }
-
   function init(){
     resize();
-    const count = reduced ? 0 : Math.min(70, Math.floor((canvas.offsetWidth * canvas.offsetHeight) / 18000));
-    particles = Array.from({ length: count }, () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      r: (Math.random() * 1.6 + 0.4) * devicePixelRatio,
-      vy: (Math.random() * 0.15 + 0.03) * devicePixelRatio,
-      alpha: Math.random() * 0.5 + 0.15,
-      hue: Math.random() > 0.5 ? '43,255,201' : '245,193,90',
+    const count = Math.min(60, Math.floor((canvas.offsetWidth * canvas.offsetHeight) / 22000));
+    dots = Array.from({ length: count }, () => ({
+      x: Math.random() * w, y: Math.random() * h,
+      r: (Math.random() * 1.5 + .4) * devicePixelRatio,
+      vy: (Math.random() * .14 + .03) * devicePixelRatio,
+      a: Math.random() * .4 + .1,
+      c: Math.random() > .6 ? '233,180,81' : (Math.random() > .5 ? '217,79,59' : '244,239,228'),
     }));
   }
-
   function draw(){
     ctx.clearRect(0, 0, w, h);
-    particles.forEach(p => {
+    for (const p of dots){
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(${p.hue}, ${p.alpha})`;
+      ctx.fillStyle = `rgba(${p.c},${p.a})`;
       ctx.fill();
       p.y -= p.vy;
-      if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
-    });
+      if (p.y < -10){ p.y = h + 10; p.x = Math.random() * w; }
+    }
     requestAnimationFrame(draw);
   }
-
-  window.addEventListener('resize', () => { resize(); }, { passive:true });
-  init();
-  if (!reduced) draw();
+  addEventListener('resize', resize, { passive: true });
+  init(); draw();
 })();
 
 /* =========================================================
-   SCROLL REVEALS — GSAP ScrollTrigger (fallback: IntersectionObserver)
+   MAGNETIC BUTTONS — slight pull toward the cursor
    ========================================================= */
-(function scrollReveals(){
-  const items = document.querySelectorAll('.reveal');
-  const reduced = prefersReducedMotion();
+(function magnetic(){
+  if (reducedMotion() || isTouch) return;
+  document.querySelectorAll('.btn').forEach(btn => {
+    btn.addEventListener('mousemove', (e) => {
+      const r = btn.getBoundingClientRect();
+      const x = (e.clientX - r.left - r.width / 2) / r.width;
+      const y = (e.clientY - r.top - r.height / 2) / r.height;
+      btn.style.translate = `${x * 6}px ${y * 4}px`;
+    });
+    btn.addEventListener('mouseleave', () => { btn.style.translate = '0 0'; });
+  });
+})();
 
-  if (reduced) {
-    items.forEach(el => el.style.opacity = 1);
-    items.forEach(el => el.style.transform = 'none');
+/* =========================================================
+   ANIMATIONS — GSAP entrance + scroll reveals
+   (IntersectionObserver fallback when GSAP is unavailable)
+   ========================================================= */
+(function motion(){
+  const reveals = document.querySelectorAll('.reveal');
+
+  if (reducedMotion()){
+    reveals.forEach(el => { el.style.opacity = 1; el.style.transform = 'none'; });
     return;
   }
 
-  if (window.gsap && window.ScrollTrigger) {
+  if (window.gsap && window.ScrollTrigger){
     gsap.registerPlugin(ScrollTrigger);
-    items.forEach((el, i) => {
+
+    // Hero entrance: wordmark stamps in, then copy, then the hand deals
+    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    tl.from('#wordmark', { scale: .82, opacity: 0, rotation: -3, duration: .9, ease: 'back.out(1.6)' })
+      .from('#heroTag',    { y: 26, opacity: 0, duration: .6 }, '-=.35')
+      .from('#heroSub',    { y: 26, opacity: 0, duration: .6 }, '-=.42')
+      .from('#heroCtas .btn', { y: 26, opacity: 0, duration: .5, stagger: .09 }, '-=.4')
+      .from('#heroBadges .hero-badge', { y: 20, opacity: 0, duration: .5, stagger: .08 }, '-=.35')
+      .from('.fan-card', {
+        y: 340, rotation: 0, opacity: 0,
+        duration: .85, stagger: .07, ease: 'power4.out',
+        clearProps: 'opacity',
+      }, '-=1.05');
+
+    // Section reveals
+    reveals.forEach(el => {
       gsap.to(el, {
-        opacity: 1,
-        y: 0,
-        rotateX: 0,
-        duration: 1,
-        ease: 'power3.out',
-        delay: (i % 3) * 0.08,
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 85%',
-          toggleActions: 'play none none reverse',
-        }
+        opacity: 1, y: 0, duration: 1, ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 86%' },
       });
     });
   } else {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.style.transition = 'opacity .8s ease, transform .8s ease';
-          entry.target.style.opacity = 1;
-          entry.target.style.transform = 'none';
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.15 });
-    items.forEach(el => io.observe(el));
+    // Native fallback (no GSAP): hero entrance via the Web Animations API
+    const pop = (el, frames, opts) => el && el.animate(frames, { fill: 'backwards', easing: 'cubic-bezier(.16,.84,.3,1)', ...opts });
+    pop(document.getElementById('wordmark'),
+      [{ opacity: 0, transform: 'scale(.82) rotate(-3deg)' }, { opacity: 1, transform: 'none' }],
+      { duration: 900 });
+    [['heroTag', 350], ['heroSub', 500], ['heroCtas', 650], ['heroBadges', 800]].forEach(([id, delay]) => {
+      pop(document.getElementById(id),
+        [{ opacity: 0, transform: 'translateY(26px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 600, delay });
+    });
+    document.querySelectorAll('.fan-card').forEach((card, i) => {
+      const rest = card.style.transform;
+      card.animate(
+        [{ opacity: 0, transform: `${rest} translateY(340px)` }, { opacity: 1, transform: rest }],
+        { duration: 850, delay: 250 + i * 70, fill: 'backwards', easing: 'cubic-bezier(.16,.84,.3,1)' });
+    });
+
+    const io = new IntersectionObserver(entries => {
+      for (const en of entries){
+        if (!en.isIntersecting) continue;
+        en.target.style.transition = 'opacity .8s ease, transform .8s ease';
+        en.target.style.opacity = 1;
+        en.target.style.transform = 'none';
+        io.unobserve(en.target);
+      }
+    }, { threshold: .12 });
+    reveals.forEach(el => io.observe(el));
   }
 })();
 </script>
